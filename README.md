@@ -2,7 +2,7 @@
 
 K 学姐的 Case Interview 点评复盘 skill。
 
-把 Case mock 的录音转文字文稿丢进去，它会自动识别面试官和面试者，判断题型，并生成一份完整复盘：真实水平、关键问题、框架漏点、下一步怎么练，都直接说清楚。
+把 Case mock 的录音转文字文稿丢进去，它会自动识别面试官和面试者，判断题型，并生成一份完整复盘：真实水平、关键问题、框架漏点、下一步怎么练，都直接说清楚。全部内容完成后，还可以生成一份离线可打开、方便保存和打印的专属 HTML 报告。
 
 可在 Claude Code、Codex、Cursor、Trae Solo 等任意支持 skill / system prompt 的 Agent 上使用。
 
@@ -117,6 +117,18 @@ KS = K Xuejie Skill。`KS-case-review` 是 K 学姐咨询 skill 系列的第一�
 
 然后给 3-5 个具体练习动作，以及下一道 case 就能马上用的快招。
 
+### 7. 可选专属 HTML 报告
+
+复盘和可选的商业认知速览都处理完后，skill 会在最后一步询问是否生成 HTML。
+
+生成的报告：
+
+- 收录本次完整复盘；做过商业认知速览时也会一并收录
+- 使用 KS Skill 的浅米白、近黑蓝、低饱和蓝紫“问题杂志”视觉体系
+- 单文件、UTF-8、无外部依赖，可以离线打开
+- 适配桌面和手机阅读，并支持打印或另存为 PDF
+- 不包含课程、价格或产品广告
+
 ---
 
 ## 商业认知速览
@@ -157,9 +169,12 @@ ks-case-review/
 ├── SKILL.md
 ├── agents/
 │   └── openai.yaml
+├── assets/
+│   └── case-review-report-template.html
 └── reference/
     ├── Case框架库-精简版.md
-    └── 常见问题与练习库.md
+    ├── 常见问题与练习库.md
+    └── HTML报告生成规范.md
 ```
 
 ### 手动安装
@@ -171,6 +186,11 @@ ks-case-review/
 - `SKILL.md`
 - `reference/Case框架库-精简版.md`
 - `reference/常见问题与练习库.md`
+
+如果需要生成专属 HTML 报告，还要保留：
+
+- `reference/HTML报告生成规范.md`
+- `assets/case-review-report-template.html`
 
 ---
 
@@ -196,11 +216,13 @@ KS-case-review
 这段 case 录音转文字帮我看看，指出学员真实水平和下一步怎么练。
 ```
 
+复盘与可选速览结束后，按最后一步提示选择“生成 HTML 报告”即可得到文件。
+
 ---
 
 ## 内置内容
 
-这个 skill 由三部分组成：
+这个 skill 由四部分组成：
 
 ### 1. 复盘工作流
 
@@ -242,6 +264,10 @@ KS-case-review
 - 行业认知薄
 
 并配套具体练习方法。
+
+### 4. HTML 报告母版
+
+内置响应式单文件 HTML 母版和生成规范，把本次复盘完整转换为方便保存、浏览和打印的专属报告。
 
 ---
 
