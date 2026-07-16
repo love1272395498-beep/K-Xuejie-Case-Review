@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>{{DOCUMENT_TITLE}}</title>
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --paper: #fbf8f1;
+      --ink: #242433;
+      --muted: #656477;
+      --purple: #7655a8;
+      --blue: #4b7eb4;
+      --purple-soft: #ece4f2;
+      --blue-soft: #e5edf5;
+      --line: #515160;
+      --hairline: #d5d0cc;
+      --good: #356b58;
+      --watch: #8a6426;
+      --risk: #994b54;
+      --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", STSong, Georgia, serif;
+      --sans: "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", "Source Han Sans SC", Arial, sans-serif;
+    }
+    @supports (color: oklch(0.5 0.1 250)) {
+      :root {
+        --bg: oklch(0.972 0.012 82);
+        --paper: oklch(0.988 0.007 82);
+        --ink: oklch(0.22 0.032 278);
+        --muted: oklch(0.43 0.035 278);
+        --purple: oklch(0.55 0.14 292);
+        --blue: oklch(0.59 0.12 252);
+        --purple-soft: oklch(0.88 0.065 292 / 0.46);
+        --blue-soft: oklch(0.90 0.055 252 / 0.42);
+        --line: oklch(0.30 0.03 278 / 0.72);
+        --hairline: oklch(0.35 0.03 278 / 0.22);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.72;
+      text-rendering: optimizeLegibility;
+    }
+    button, a { font: inherit; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+    .utility-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      width: min(1120px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 12px 0;
+      background: var(--ink);
+    }
+    .utility-bar a,
+    .utility-bar button {
+      min-height: 42px;
+      padding: 8px 16px;
+      border: 1px solid #777783;
+      border-color: color-mix(in oklch, var(--bg), transparent 58%);
+      border-radius: 999px;
+      color: var(--bg);
+      background: transparent;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .utility-bar button { border-color: var(--purple); background: var(--purple); }
+
+    .report-shell {
+      width: min(1120px, calc(100% - 28px));
+      margin: 0 auto 36px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .cover { padding: clamp(32px, 6vw, 72px); }
+    .masthead {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 24px;
+      min-height: 88px;
+      padding-bottom: 22px;
+      border-bottom: 2px solid var(--ink);
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: 0.11em;
+      line-height: 1.5;
+    }
+    .masthead-center {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 760;
+      letter-spacing: 0.06em;
+      text-align: center;
+    }
+    .masthead-right { text-align: right; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 240px;
+      gap: clamp(34px, 7vw, 88px);
+      align-items: end;
+      padding: clamp(58px, 9vw, 104px) 0 56px;
+    }
+    .series-tag {
+      margin: 0 0 22px;
+      color: var(--purple);
+      font-size: 14px;
+      font-weight: 850;
+      letter-spacing: 0.12em;
+    }
+    h1, h2, h3, h4 { text-wrap: balance; }
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(3.25rem, 8vw, 5.8rem);
+      font-weight: 860;
+      letter-spacing: -0.035em;
+      line-height: 1.03;
+    }
+    .case-topic {
+      max-width: 720px;
+      margin: 28px 0 0;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: clamp(1.3rem, 2.4vw, 2rem);
+      font-weight: 650;
+      line-height: 1.45;
+      text-wrap: pretty;
+    }
+    .score-stamp {
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      border: 2px solid var(--ink);
+      background: var(--purple-soft);
+    }
+    .score-stamp span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: 0.12em;
+    }
+    .score-stamp strong {
+      font-family: var(--serif);
+      font-size: clamp(2.35rem, 4vw, 3.7rem);
+      line-height: 1;
+    }
+    .score-stamp small { color: var(--muted); font-size: 15px; line-height: 1.45; }
+
+    .case-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin: 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .case-meta div { min-height: 96px; padding: 20px 22px; border-right: 1px solid var(--hairline); }
+    .case-meta div:last-child { border-right: 0; }
+    .case-meta dt {
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+    .case-meta dd { margin: 0; font-family: var(--serif); font-size: 20px; font-weight: 720; }
+
+    .takeaway {
+      margin: 48px 0 0;
+      padding: 26px 30px;
+      border: 0;
+      color: var(--bg);
+      background: var(--ink);
+      font-family: var(--serif);
+      font-size: clamp(1.15rem, 2vw, 1.5rem);
+      font-weight: 680;
+      line-height: 1.55;
+    }
+    .takeaway::before {
+      content: "今天一句话带走";
+      display: block;
+      margin-bottom: 10px;
+      color: #86acd1;
+      color: color-mix(in oklch, var(--blue), white 28%);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: 0.12em;
+    }
+
+    .report-layout {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      border-top: 1px solid var(--line);
+    }
+    .toc {
+      align-self: start;
+      position: sticky;
+      top: 72px;
+      padding: 36px 26px;
+      border-right: 1px solid var(--line);
+    }
+    .toc strong {
+      display: block;
+      margin-bottom: 14px;
+      font-family: var(--serif);
+      font-size: 20px;
+    }
+    .toc a {
+      display: block;
+      padding: 10px 0;
+      border-top: 1px solid var(--hairline);
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 680;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+    .toc a:hover { color: var(--purple); }
+
+    main { min-width: 0; padding: 0 clamp(28px, 6vw, 72px) 72px; }
+    .report-section {
+      scroll-margin-top: 78px;
+      padding: clamp(52px, 8vw, 88px) 0;
+      border-top: 3px solid var(--ink);
+    }
+    .report-section:first-child { border-top: 0; }
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 28px;
+      align-items: baseline;
+      margin-bottom: 34px;
+    }
+    .section-heading h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4.2vw, 3.45rem);
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+    }
+    .section-heading span {
+      flex: 0 0 auto;
+      color: var(--purple);
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 820;
+    }
+    .section-intro { max-width: 70ch; margin: -16px 0 34px; color: var(--muted); }
+
+    .table-scroll { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    th, td { padding: 15px 14px; border-bottom: 1px solid var(--hairline); text-align: left; vertical-align: top; }
+    th { color: var(--bg); background: var(--ink); font-size: 13px; letter-spacing: 0.06em; }
+    tbody tr:nth-child(even) { background: var(--paper); }
+    tbody tr.status-good td:first-child { color: var(--good); font-weight: 800; }
+    tbody tr.status-watch td:first-child { color: var(--watch); font-weight: 800; }
+    tbody tr.status-risk td:first-child { color: var(--risk); font-weight: 800; }
+
+    .dimension-list { margin-top: 42px; }
+    .diagnostic-block {
+      padding: 30px 0;
+      border-top: 1px solid var(--line);
+    }
+    .diagnostic-block:nth-child(even) { padding-right: 26px; padding-left: 26px; background: var(--purple-soft); }
+    .diagnostic-block h3,
+    .issue-block h3,
+    .prose h3 {
+      margin: 0 0 16px;
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      line-height: 1.3;
+    }
+    .diagnostic-block h4,
+    .prose h4 { margin: 26px 0 8px; font-size: 17px; }
+    .diagnostic-block p,
+    .prose p { max-width: 72ch; margin: 10px 0; text-wrap: pretty; }
+    .diagnostic-block ul,
+    .diagnostic-block ol,
+    .prose ul,
+    .prose ol { max-width: 72ch; padding-left: 1.35em; }
+    .diagnostic-block li,
+    .prose li { margin: 8px 0; }
+    .action-line {
+      margin-top: 20px !important;
+      padding: 15px 18px;
+      border: 1px solid var(--blue);
+      background: var(--blue-soft);
+      font-weight: 700;
+    }
+    blockquote {
+      max-width: 72ch;
+      margin: 26px 0;
+      padding: 22px 24px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      font-family: var(--serif);
+      font-size: 1.18rem;
+      font-weight: 640;
+    }
+    .summary-quote {
+      max-width: none;
+      padding: clamp(28px, 5vw, 46px);
+      border: 0;
+      color: var(--bg);
+      background: var(--ink);
+      font-size: clamp(1.45rem, 3vw, 2.2rem);
+      line-height: 1.5;
+    }
+    .issue-block { padding: 26px 0; border-top: 1px solid var(--line); }
+    .issue-block:first-child { border-top-width: 2px; }
+    .issue-block p { max-width: 72ch; }
+    .prose > :first-child { margin-top: 0; }
+    .prose > :last-child { margin-bottom: 0; }
+
+    .document-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: center;
+      padding: 30px clamp(28px, 6vw, 72px);
+      border-top: 2px solid var(--ink);
+      color: var(--muted);
+      background: var(--paper);
+      font-size: 14px;
+    }
+    .author-mark { display: flex; align-items: center; gap: 12px; color: var(--ink); font-weight: 700; }
+    .brand-seal {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      color: var(--bg);
+      background: var(--purple);
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 850;
+    }
+
+    @media (max-width: 880px) {
+      .masthead { grid-template-columns: 1fr 1fr; }
+      .masthead-center { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .score-stamp { min-height: 0; display: grid; grid-template-columns: 1fr auto; gap: 12px 24px; align-items: end; }
+      .score-stamp small { grid-column: 1 / -1; }
+      .report-layout { grid-template-columns: 1fr; }
+      .toc {
+        position: static;
+        display: flex;
+        gap: 0 22px;
+        overflow-x: auto;
+        padding: 18px clamp(28px, 6vw, 72px);
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .toc strong { flex: 0 0 auto; margin: 8px 4px 0 0; }
+      .toc a { flex: 0 0 auto; border-top: 0; }
+    }
+
+    @media (max-width: 620px) {
+      body { font-size: 16px; }
+      .utility-bar, .report-shell { width: min(100%, calc(100% - 16px)); }
+      .utility-bar { justify-content: stretch; }
+      .utility-bar a, .utility-bar button { flex: 1 1 0; padding-right: 10px; padding-left: 10px; text-align: center; white-space: nowrap; }
+      .cover { padding: 26px 22px 34px; }
+      .masthead { min-height: 70px; gap: 12px; font-size: 10px; }
+      .hero { padding: 46px 0 38px; }
+      h1 { font-size: clamp(3rem, 17vw, 4.6rem); }
+      .case-topic { overflow-wrap: anywhere; }
+      .score-stamp { display: flex; min-width: 0; align-items: flex-start; }
+      .score-stamp strong { font-size: 3.15rem; }
+      .case-meta { grid-template-columns: 1fr; }
+      .case-meta div { min-height: 0; border-right: 0; border-bottom: 1px solid var(--hairline); }
+      .case-meta div:last-child { border-bottom: 0; }
+      .takeaway { margin-top: 32px; padding: 22px; }
+      main { padding: 0 22px 44px; }
+      .toc { padding-right: 22px; padding-left: 22px; }
+      .section-heading { display: block; }
+      .section-heading span { display: block; margin-bottom: 8px; }
+      .diagnostic-block:nth-child(even) { margin: 0 -12px; padding-right: 12px; padding-left: 12px; }
+      .document-footer { align-items: flex-start; flex-direction: column; padding: 26px 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    @media print {
+      @page { size: A4; margin: 15mm 13mm 17mm; }
+      body { color: #242433; background: #fff; font-size: 10.5pt; }
+      .utility-bar, .toc { display: none !important; }
+      .report-shell { width: 100%; margin: 0; border: 0; }
+      .cover { min-height: 252mm; padding: 8mm 4mm; break-after: page; }
+      .report-layout { display: block; border-top: 0; }
+      main { padding: 0; }
+      .report-section { padding: 11mm 0; break-before: page; }
+      .diagnostic-block, .issue-block, table, blockquote { break-inside: avoid; }
+      .document-footer { padding: 8mm 0 0; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="utility-bar" aria-label="报告工具">
+    <a href="#top">回到顶部</a>
+    <button type="button" onclick="window.print()">打印 / 存为 PDF</button>
+  </div>
+
+  <article class="report-shell">
+    <header class="cover" id="top">
+      <div class="masthead">
+        <div>KS · CASE REVIEW<br>PERSONAL DIAGNOSTIC</div>
+        <div class="masthead-center">K 学姐求职工具刊</div>
+        <div class="masthead-right">REPORT<br>{{GENERATED_DATE}}</div>
+      </div>
+
+      <div class="hero">
+        <div>
+          <p class="series-tag">CONSULTING INTERVIEW · REVIEW FILE</p>
+          <h1>Case<br>复盘报告</h1>
+          <p class="case-topic">{{CASE_TOPIC}}</p>
+        </div>
+        <aside class="score-stamp" aria-label="六维总分">
+          <span>SIX-DIMENSION SCORE</span>
+          <strong>{{TOTAL_SCORE}}</strong>
+          <small>{{TOTAL_STATUS}}</small>
+        </aside>
+      </div>
+
+      <dl class="case-meta">
+        <div><dt>CASE TYPE</dt><dd>{{CASE_TYPE}}</dd></div>
+        <div><dt>CANDIDATE</dt><dd>{{CANDIDATE}}</dd></div>
+        <div><dt>REVIEW DATE</dt><dd>{{GENERATED_DATE}}</dd></div>
+      </dl>
+
+      <blockquote class="takeaway">{{TAKEAWAY}}</blockquote>
+    </header>
+
+    <div class="report-layout">
+      <nav class="toc" aria-label="报告目录">
+        <strong>目录</strong>
+        <a href="#score">六维打分</a>
+        <a href="#framework">框架质量</a>
+        <a href="#missing-points">关键漏点</a>
+        <a href="#summary">一句话总结</a>
+        <a href="#issues">重大问题</a>
+        <a href="#improvement">提升与练习</a>
+        <a href="#business-overview">商业认知速览</a>
+      </nav>
+
+      <main>
+        <section class="report-section" id="score">
+          <div class="section-heading"><h2>六维打分</h2><span>01</span></div>
+          <p class="section-intro">分数只是定位。每个判断都回到你的原话取证，再落到下一场能执行的动作。</p>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>维度</th><th>分数</th><th>评价</th><th>一句话判断</th></tr></thead>
+              <tbody>
+                {{SCORE_ROWS}}
+              </tbody>
+            </table>
+          </div>
+          <div class="dimension-list">
+            {{DIMENSION_DETAILS}}
+          </div>
+        </section>
+
+        <section class="report-section" id="framework">
+          <div class="section-heading"><h2>框架质量诊断</h2><span>02</span></div>
+          <div class="prose">
+            {{FRAMEWORK_DIAGNOSIS}}
+          </div>
+        </section>
+
+        <section class="report-section" id="missing-points">
+          <div class="section-heading"><h2>Case 拆解关键漏点</h2><span>03</span></div>
+          <div class="prose">
+            {{MISSING_POINTS}}
+          </div>
+        </section>
+
+        <section class="report-section" id="summary">
+          <div class="section-heading"><h2>一句话总结</h2><span>04</span></div>
+          <blockquote class="summary-quote">{{ONE_LINE_SUMMARY}}</blockquote>
+        </section>
+
+        <section class="report-section" id="issues">
+          <div class="section-heading"><h2>重大问题清单</h2><span>05</span></div>
+          <div class="prose">
+            {{MAJOR_ISSUES}}
+          </div>
+        </section>
+
+        <section class="report-section" id="improvement">
+          <div class="section-heading"><h2>重点提升方向与练习</h2><span>06</span></div>
+          <div class="prose">
+            {{IMPROVEMENT_PLAN}}
+          </div>
+        </section>
+
+        <section class="report-section" id="business-overview">
+          <div class="section-heading"><h2>Case 商业认知速览</h2><span>+</span></div>
+          <div class="prose">
+            {{BUSINESS_OVERVIEW}}
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="document-footer">
+      <span>{{DOCUMENT_TITLE}} · {{GENERATED_DATE}}</span>
+      <span class="author-mark"><span>本报告由 K 学姐研发的 KS-case-review 生成</span><i class="brand-seal">K</i></span>
+    </footer>
+  </article>
+</body>
+</html>
