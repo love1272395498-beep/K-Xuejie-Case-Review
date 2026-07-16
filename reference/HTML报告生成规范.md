@@ -44,6 +44,13 @@
 - 六维表格每行按分数加 class：8 分及以上 `status-good`，5-7 分 `status-watch`，4 分及以下 `status-risk`。
 - 每个维度详情包在 `<article class="diagnostic-block">` 中；证据逐条列出，不合并成一个长段落。
 - 重大问题包在 `<article class="issue-block">` 中；具体动作可使用 `<p class="action-line">`。
+- 商业认知速览不能只做通用 Markdown 转换，必须使用母版提供的速览组件：
+  - 每个一级框架板块使用 `<section class="overview-part">`，标题使用 `h4`，并明确写 `Part 1 / Part 2 / Part 3`。
+  - 每个框架子点使用 `<article class="overview-point">`；子点内建立 `<div class="overview-point-grid">`，把“本题已给”和“该补 · brainstorm”分别放进 `<div class="overview-evidence">` 与 `<div class="overview-brainstorm">`，不得合并成一个段落。
+  - 两个栏目的标签使用 `<strong class="overview-label">本题已给</strong>` 与 `<strong class="overview-label">该补 · brainstorm</strong>`。
+  - 风险与下一步整块使用 `<aside class="overview-risk">`，每条先加粗风险类别或动作名称。
+  - 精炼结论必须使用 `<aside class="overview-conclusion">`，内部放 2-4 个 bullet；每条先写加粗标签。不要把精炼结论输出成普通段落。
+- 速览其余部分也以短段落、bullet 和卡片为主；同一段尽量不超过 4 行，避免形成连续文本墙。
 - 对所有来自文稿的 `<`、`>`、`&` 做 HTML 转义，避免原话破坏页面结构。
 - 如果报告语言不是中文，把母版中的可见固定标签一并翻译成报告语言；CSS class 和占位符名称不翻译。
 
@@ -67,5 +74,6 @@
 - 确认文件含 `<!doctype html>`、`<meta charset="utf-8">` 和闭合的 `</html>`。
 - 确认六维总表恰好 6 行，六个维度详情齐全，Phase 4-9 六大块全部存在。
 - 已生成速览时确认速览正文和导航都存在；未生成时确认两者都不存在。
-- 实际在浏览器打开一次，至少检查桌面宽度与手机窄屏：无横向溢出、表格可滚动、正文清楚、打印按钮可用。
+- 实际在浏览器打开一次，至少检查桌面宽度与手机窄屏：无横向溢出、表格可滚动、正文清楚、打印按钮可用；手机端“本题已给 / 该补 · brainstorm”必须从双栏自动变成单栏。
+- 已生成速览时，确认 `overview-part`、`overview-evidence`、`overview-brainstorm`、`overview-risk`、`overview-conclusion` 五类组件都至少出现一次。
 - 打印预览中隐藏工具栏和目录，正文不被裁切；颜色仍有清楚对比。

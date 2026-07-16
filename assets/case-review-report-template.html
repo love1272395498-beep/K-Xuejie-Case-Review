@@ -329,6 +329,86 @@
     .prose > :first-child { margin-top: 0; }
     .prose > :last-child { margin-bottom: 0; }
 
+    .overview-prose > h3 {
+      margin-top: 52px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .overview-prose > h3:first-child { margin-top: 0; }
+    .overview-part {
+      margin: 26px 0;
+      padding: clamp(22px, 4vw, 34px);
+      border: 1px solid var(--line);
+      background: var(--paper);
+    }
+    .overview-part > h4 {
+      margin: 0 0 22px;
+      color: var(--purple);
+      font-family: var(--serif);
+      font-size: clamp(1.28rem, 2.3vw, 1.75rem);
+      line-height: 1.35;
+    }
+    .overview-point {
+      padding: 22px 0;
+      border-top: 1px solid var(--hairline);
+    }
+    .overview-point:first-of-type { padding-top: 0; border-top: 0; }
+    .overview-point:last-child { padding-bottom: 0; }
+    .overview-point h5 {
+      margin: 0 0 13px;
+      font-family: var(--serif);
+      font-size: 1.08rem;
+    }
+    .overview-point-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 12px;
+    }
+    .overview-evidence,
+    .overview-brainstorm {
+      min-width: 0;
+      padding: 16px 17px;
+      border-left: 4px solid var(--blue);
+      background: var(--blue-soft);
+    }
+    .overview-brainstorm {
+      border-left-color: var(--purple);
+      background: var(--purple-soft);
+    }
+    .overview-label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: 0.08em;
+    }
+    .overview-evidence p,
+    .overview-brainstorm p { margin: 0; }
+    .overview-risk {
+      margin: 28px 0;
+      padding: 24px 26px;
+      border: 1px solid var(--watch);
+      background: #f4ead6;
+      background: color-mix(in oklch, var(--watch), white 88%);
+    }
+    .overview-risk h4 { margin: 0 0 12px; font-family: var(--serif); font-size: 1.3rem; }
+    .overview-risk ul { margin-bottom: 0; }
+    .overview-conclusion {
+      margin: 34px 0 0;
+      padding: clamp(26px, 5vw, 42px);
+      color: var(--bg);
+      background: var(--ink);
+    }
+    .overview-conclusion h3 {
+      margin: 0 0 16px;
+      color: #a9c7e1;
+      color: color-mix(in oklch, var(--blue), white 42%);
+    }
+    .overview-conclusion ul { max-width: none; margin: 0; }
+    .overview-conclusion li { margin: 10px 0; }
+    .overview-conclusion strong { color: #c6b7df; }
+
     .document-footer {
       display: flex;
       justify-content: space-between;
@@ -396,6 +476,10 @@
       .section-heading { display: block; }
       .section-heading span { display: block; margin-bottom: 8px; }
       .diagnostic-block:nth-child(even) { margin: 0 -12px; padding-right: 12px; padding-left: 12px; }
+      .overview-part { margin-right: -10px; margin-left: -10px; padding: 20px 16px; }
+      .overview-point-grid { grid-template-columns: 1fr; }
+      .overview-risk { padding: 20px 18px; }
+      .overview-conclusion { margin-right: -10px; margin-left: -10px; padding: 24px 20px; }
       .document-footer { align-items: flex-start; flex-direction: column; padding: 26px 22px; }
     }
 
@@ -410,7 +494,7 @@
       .report-layout { display: block; border-top: 0; }
       main { padding: 0; }
       .report-section { padding: 11mm 0; break-before: page; }
-      .diagnostic-block, .issue-block, table, blockquote { break-inside: avoid; }
+      .diagnostic-block, .issue-block, .overview-point, .overview-risk, .overview-conclusion, table, blockquote { break-inside: avoid; }
       .document-footer { padding: 8mm 0 0; }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
@@ -516,7 +600,7 @@
 
         <section class="report-section" id="business-overview">
           <div class="section-heading"><h2>Case 商业认知速览</h2><span>+</span></div>
-          <div class="prose">
+          <div class="prose overview-prose">
             {{BUSINESS_OVERVIEW}}
           </div>
         </section>
